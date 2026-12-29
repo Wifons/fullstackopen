@@ -9,12 +9,14 @@ const Display = ({ text, value }) => <p>{text} {value}</p>
 
 const Statistics = ({ good, neutral, bad }) => {
   const total = good + neutral + bad
-  const average = total === 0 ? 0 : (good - bad) / total
-  const positive = total === 0 ? 0 : (good / total) * 100
+
+  if (total === 0) return <p>No feedback given</p>
+
+  const average = (good - bad) / total
+  const positive = (good / total) * 100
 
   return (
     <div>
-      <Heading text="statistics" />
       <Display text="good" value={good} />
       <Display text="neutral" value={neutral} />
       <Display text="bad" value={bad} />
@@ -37,6 +39,7 @@ const App = () => {
       <Button onClick={() => setNeutral(neutral + 1)} text="neutral" />
       <Button onClick={() => setBad(bad + 1)} text="bad" />
 
+      <Heading text="statistics" />
       <Statistics good={good} neutral={neutral} bad={bad} />
     </div>
   )
